@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bus Timetable</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        select, button { padding: 10px; margin: 10px 0; }
+        pre { background: #f4f4f4; padding: 15px; }
+    </style>
+</head>
+<body>
+
+<h2>Bus Timetable Viewer</h2>
+
+<select id="routeSelect">
+    <option value="">-- Select Route --</option>
+    <option value="R1">R1</option>
+    <option value="R2">R2</option>
+    <option value="R3">R3</option>
+</select>
+
+<button onclick="getTimetable()">Get Timetable</button>
+
+<h3>Result:</h3>
+<pre id="output">Select a route to view timetable.</pre>
+
+<script>
+async function getTimetable() {
+    const route = document.getElementById("routeSelect").value;
+    const output = document.getElementById("output");
+
+    if (!route) {
+        output.textContent = "Please select a route!";
+        return;
+    }
+
+    const response = await fetch("../backend/sample-bus-data.json");
+    const data = await response.json();
+
+    const result = data.routes.find(r => r.routeId === route);
+
+    if (result) {
+        output.textContent = JSON.stringify(result, null, 4);
+    } else {
+        output.textContent = "Route not found.";
+    }
+}
+</script>
+
+</body>
+</html>

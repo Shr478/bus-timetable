@@ -1,0 +1,16 @@
+{
+  "routes": [
+    {
+      "routeId": "R1",
+      "routeName": "Route 1",
+      "stops": ["Stop A", "Stop B", "Stop C"],
+      "schedule": ["9:00 AM", "12:00 PM", "3:00 PM"]
+    },
+    {
+      "routeId": "R2",
+      "routeName": "Route 2",
+      "stops": ["Stop X", "Stop Y", "Stop Z"],
+      "schedule": ["10:00 AM", "1:00 PM", "4:00 PM"]
+    }
+  ]
+}
